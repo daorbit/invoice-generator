@@ -39,13 +39,13 @@ export function SettingsPage() {
         <div className={classes.form}>
           <div className={classes.columns}>
             <SettingsStack>
-              <SettingsGroupSkeleton title="Your business" rows={6} />
-              <SettingsGroupSkeleton title="Payment details" rows={5} />
+              <SettingsGroupSkeleton rows={6} />
+              <SettingsGroupSkeleton rows={5} />
             </SettingsStack>
             <SettingsStack>
-              <SettingsGroupSkeleton title="Logo and style" rows={2} />
-              <SettingsGroupSkeleton title="Numbers and payment terms" rows={4} />
-              <SettingsGroupSkeleton title="Defaults" rows={2} />
+              <SettingsGroupSkeleton rows={2} />
+              <SettingsGroupSkeleton rows={4} />
+              <SettingsGroupSkeleton rows={2} />
             </SettingsStack>
           </div>
         </div>

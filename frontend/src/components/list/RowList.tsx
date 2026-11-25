@@ -1,5 +1,7 @@
 import type { ReactNode } from 'react';
-import { Pagination, Skeleton } from '@mantine/core';
+import { Pagination } from '@mantine/core';
+import { Bricks } from '@/components/ui/skeleton/Bricks';
+import { brickRows } from '@/lib/brickRows';
 import classes from './RowList.module.css';
 
 interface Props {
@@ -12,27 +14,18 @@ interface Props {
   children: ReactNode;
 }
 
-function SkeletonRow() {
-  return (
-    <div className={classes.skeleton}>
-      <Skeleton height={40} width={40} radius={10} />
-      <div>
-        <Skeleton height={14} width={140} radius="sm" />
-        <Skeleton height={10} width={260} radius="sm" mt={10} />
-      </div>
-    </div>
-  );
-}
+const LOADING_ROWS = brickRows(5, 76);
 
 export function RowList({ loading, empty, total, page, pageSize, onPage, children }: Props) {
-  const showSkeleton = loading && empty;
+  if (loading && empty) return <Bricks rows={LOADING_ROWS} />;
+
   const first = (page - 1) * pageSize + 1;
   const last = Math.min(page * pageSize, total);
 
   return (
     <>
-      <div className={classes.rows} data-loading={loading && !showSkeleton ? true : undefined}>
-        {showSkeleton ? Array.from({ length: 4 }).map((_, index) => <SkeletonRow key={index} />) : children}
+      <div className={classes.rows} data-loading={loading || undefined}>
+        {children}
       </div>
 
       {total > pageSize && (

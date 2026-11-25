@@ -1,6 +1,9 @@
 import type { ReactNode } from 'react';
-import { TableRowsSkeleton } from '@/components/ui/skeleton/Skeletons';
+import { Bricks } from '@/components/ui/skeleton/Bricks';
+import { brickRows } from '@/lib/brickRows';
 import classes from './Reports.module.css';
+
+const LOADING_ROWS = brickRows(5, 44);
 
 export interface ReportColumn<T> {
   key: string;
@@ -23,7 +26,7 @@ export function ReportTable<T>({ columns, rows, rowKey, empty, showTotals, footn
   if (rows === null) {
     return (
       <div className={classes.tableSkeleton}>
-        <TableRowsSkeleton rows={5} columns={Math.max(2, columns.length)} />
+        <Bricks rows={LOADING_ROWS} label="Loading report" />
       </div>
     );
   }

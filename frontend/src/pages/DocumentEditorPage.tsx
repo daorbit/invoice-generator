@@ -147,7 +147,7 @@ export function DocumentEditorPage({ kind }: { kind: DocumentKind }) {
       />
 
       {editor.loading || !draft ? (
-        <EditorSkeleton kind={kind} />
+        <EditorSkeleton />
       ) : (
         <>
           <div className={classes.workspace}>

@@ -1,4 +1,5 @@
-import { Skeleton } from '@mantine/core';
+import { Bricks } from '@/components/ui/skeleton/Bricks';
+import type { BrickRow } from '@/lib/brickRows';
 import classes from './StatStrip.module.css';
 
 export interface StatCell {
@@ -10,28 +11,29 @@ export interface StatCell {
 
 interface Props {
   cells: StatCell[] | null;
-  placeholders?: number;
+  placeholders?: NonNullable<BrickRow['cols']>;
 }
 
 export function StatStrip({ cells, placeholders = 4 }: Props) {
+  if (!cells) {
+    return (
+      <div className={classes.loading}>
+        <Bricks rows={[{ height: 88, cols: placeholders }]} label="Loading totals" />
+      </div>
+    );
+  }
+
   return (
-    <div className={classes.strip} data-count={cells?.length ?? placeholders}>
-      {cells
-        ? cells.map((cell) => (
-            <div key={cell.label} className={classes.cell}>
-              <span className={classes.label}>{cell.label}</span>
-              <span className={classes.value} data-tone={cell.tone}>
-                {cell.value}
-              </span>
-              {cell.hint && <span className={classes.hint}>{cell.hint}</span>}
-            </div>
-          ))
-        : Array.from({ length: placeholders }).map((_, index) => (
-            <div key={index} className={classes.cell}>
-              <Skeleton height={12} width={80} radius="sm" />
-              <Skeleton height={22} width={120} radius="sm" mt={6} />
-            </div>
-          ))}
+    <div className={classes.strip} data-count={cells.length}>
+      {cells.map((cell) => (
+        <div key={cell.label} className={classes.cell}>
+          <span className={classes.label}>{cell.label}</span>
+          <span className={classes.value} data-tone={cell.tone}>
+            {cell.value}
+          </span>
+          {cell.hint && <span className={classes.hint}>{cell.hint}</span>}
+        </div>
+      ))}
     </div>
   );
 }

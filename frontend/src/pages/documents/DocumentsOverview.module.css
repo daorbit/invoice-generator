@@ -1,3 +1,7 @@
+.loading {
+  margin-bottom: 32px;
+}
+
 .root {
   display: grid;
   grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr);

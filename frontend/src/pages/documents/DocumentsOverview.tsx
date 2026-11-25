@@ -1,8 +1,9 @@
 import { useState } from 'react';
-import { Skeleton } from '@mantine/core';
+import { Bricks } from '@/components/ui/skeleton/Bricks';
 import { SplitMeter } from '@/components/ui/SplitMeter';
 import { SegmentedTabs } from '@/components/ui/SegmentedTabs';
 import type { DashboardStats, DocumentKind } from '@/types/document';
+import type { BrickRow } from '@/lib/brickRows';
 import { overviewFor } from './overviewFigures';
 import { conversionNote } from './conversionNote';
 import classes from './DocumentsOverview.module.css';
@@ -12,23 +13,13 @@ interface Props {
   stats: DashboardStats | null;
 }
 
+const LOADING_ROWS: BrickRow[] = [{ height: 170, split: 'lead' }];
+
 function OverviewSkeleton() {
   return (
-    <section className={classes.root} aria-busy>
-      <div className={classes.primary}>
-        <Skeleton height={12} width={110} radius="sm" />
-        <Skeleton height={30} width={200} radius="sm" mt={10} />
-        <Skeleton height={8} radius="xl" mt={26} />
-      </div>
-      <div className={classes.aside}>
-        {[0, 1].map((index) => (
-          <div key={index} className={classes.figure}>
-            <Skeleton height={12} width={70} radius="sm" />
-            <Skeleton height={20} width={120} radius="sm" mt={8} />
-          </div>
-        ))}
-      </div>
-    </section>
+    <div className={classes.loading}>
+      <Bricks rows={LOADING_ROWS} label="Loading totals" />
+    </div>
   );
 }
 
