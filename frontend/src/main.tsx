@@ -14,6 +14,9 @@ import { HostThemeProvider } from '@/app/HostThemeProvider';
 import { readHostTheme } from '@/app/themeParams';
 import { applyHostTokens } from '@/app/hostTokens';
 import { BOOT_SEARCH, PUBLIC_TOKEN } from '@/lib/bootParams';
+import { startHostReady } from '@/lib/hostReady';
+
+startHostReady();
 
 const host = readHostTheme(PUBLIC_TOKEN ? '?mode=light' : BOOT_SEARCH);
 applyHostTokens(host);

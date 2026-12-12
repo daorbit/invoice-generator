@@ -1,6 +1,7 @@
 import axios, { type AxiosError, type InternalAxiosRequestConfig } from 'axios';
 import { IS_DEMO, WORKSPACE_ID } from '../lib/bootParams';
 import { ensureWorkspaceToken, refreshWorkspaceToken } from '../lib/workspaceToken';
+import { beginHostRequest, endHostRequest } from '../lib/hostReady';
 
 export const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || '/api';
 
@@ -19,6 +20,7 @@ if (IS_DEMO) {
 }
 
 apiClient.interceptors.request.use(async (config) => {
+  beginHostRequest();
   if (IS_DEMO) return config;
   const token = await ensureWorkspaceToken();
   if (token) config.headers.Authorization = `Bearer ${token}`;
@@ -37,6 +39,17 @@ apiClient.interceptors.response.use(
         return apiClient(config);
       }
     }
+    return Promise.reject(error);
+  }
+);
+
+apiClient.interceptors.response.use(
+  (response) => {
+    endHostRequest();
+    return response;
+  },
+  (error) => {
+    endHostRequest();
     return Promise.reject(error);
   }
 );
